@@ -1,4 +1,4 @@
-const b = (en, zh) => ({ en, 'zh-TW': zh });
+const b = (en, zh, vi = en, ko = en, id = en, th = en) => ({ en, 'zh-TW': zh, vi, ko, id, th });
 
 // The ids must match the `schools` table in Supabase.
 export const SCHOOLS = [
@@ -21,12 +21,12 @@ export const SCHOOLS = [
 ];
 
 export const GROUPS = [
-  { id: 'sports', emoji: '⚽', hue: 140, name: b('Sports & Fitness', '體育與運動') },
-  { id: 'performing', emoji: '💃', hue: 320, name: b('Dance & Performing Arts', '舞蹈與表演藝術') },
-  { id: 'music', emoji: '🎵', hue: 260, name: b('Music & Orchestra', '音樂與樂團') },
-  { id: 'academic', emoji: '🔬', hue: 200, name: b('STEM, Tech & Academic', '科技、學術與創新') },
-  { id: 'arts', emoji: '🎨', hue: 20, name: b('Arts, Media & Life Skills', '藝術、媒體與生活') },
-  { id: 'service', emoji: '🤝', hue: 45, name: b('Leadership & Service', '自治、志工與領導') },
+  { id: 'sports', emoji: '⚽', hue: 140, name: b('Sports & Fitness', '體育與運動', 'Thể thao & Thể chất', '스포츠 & 피트니스', 'Olahraga & Kebugaran', 'กีฬาและฟิตเนส') },
+  { id: 'performing', emoji: '💃', hue: 320, name: b('Dance & Performing Arts', '舞蹈與表演藝術', 'Khiêu vũ & Nghệ thuật biểu diễn', '댄스 & 공연 예술', 'Tari & Seni Pertunjukan', 'การเต้นและศิลปะการแสดง') },
+  { id: 'music', emoji: '🎵', hue: 260, name: b('Music & Orchestra', '音樂與樂團', 'Âm nhạc & Dàn nhạc', '음악 & 오케스트라', 'Musik & Orkestra', 'ดนตรีและวงออร์เคสตรา') },
+  { id: 'academic', emoji: '🔬', hue: 200, name: b('STEM, Tech & Academic', '科技、學術與創新', 'STEM, Công nghệ & Học thuật', 'STEM, 기술 & 학술', 'STEM, Teknologi & Akademik', 'STEM เทคโนโลยีและวิชาการ') },
+  { id: 'arts', emoji: '🎨', hue: 20, name: b('Arts, Media & Life Skills', '藝術、媒體與生活', 'Nghệ thuật, Truyền thông & Kỹ năng sống', '예술, 미디어 & 생활 기술', 'Seni, Media & Keterampilan Hidup', 'ศิลปะ สื่อ และทักษะชีวิต') },
+  { id: 'service', emoji: '🤝', hue: 45, name: b('Leadership & Service', '自治、志工與領導', 'Lãnh đạo & Phục vụ', '리더십 & 봉사', 'Kepemimpinan & Layanan', 'ภาวะผู้นำและการบริการ') },
 ];
 
 export const CLUBS = [
@@ -341,7 +341,232 @@ export const CLUBS = [
     description: b('Qur’an recitation, spiritual growth, ethics, and brotherhood.', '古蘭經誦讀、心靈修養與道德實踐。'),
     schoolIds: ['labschool-cibubur', 'labschool-jakarta', 'alazhar-1'],
   },
+  {
+    id: 'table-tennis', groupId: 'sports', emoji: '🏓',
+    name: b('Table Tennis Club', '桌球社', 'Câu lạc bộ bóng bàn'),
+    description: b('Quick rallies, spin practice, and friendly matches.', '快速對打、旋球練習與友誼賽。', 'Luyện đánh nhanh, xoáy bóng và các trận giao hữu.'),
+    schoolIds: [],
+  },
+  {
+    id: 'yoga', groupId: 'sports', emoji: '🧘',
+    name: b('Yoga & Stretching Club', '瑜伽與伸展社', 'Câu lạc bộ yoga & giãn cơ'),
+    description: b('Flexibility, breathing, balance, and calm focus.', '柔軟度、呼吸、平衡與平靜專注。', 'Độ dẻo, hít thở, giữ thăng bằng và sự tập trung bình tĩnh.'),
+    schoolIds: [],
+  },
+  {
+    id: 'cycling', groupId: 'sports', emoji: '🚴',
+    name: b('Cycling Club', '自行車社', 'Câu lạc bộ đạp xe'),
+    description: b('Bike safety, group rides, and endurance training.', '自行車安全、團體騎行與耐力訓練。', 'An toàn khi đạp xe, đi xe theo nhóm và rèn sức bền.'),
+    schoolIds: [],
+  },
+  {
+    id: 'running', groupId: 'sports', emoji: '🏃‍♀️',
+    name: b('Running Club', '跑步社', 'Câu lạc bộ chạy bộ'),
+    description: b('Jogging, pacing, and fun runs with friends.', '慢跑、配速與和朋友一起的趣味路跑。', 'Chạy bộ, giữ nhịp và chạy vui cùng bạn bè.'),
+    schoolIds: [],
+  },
+  {
+    id: 'pickleball', groupId: 'sports', emoji: '🥒',
+    name: b('Pickleball Club', '匹克球社', 'Câu lạc bộ pickleball'),
+    description: b('Easy-to-learn paddle sport with fast doubles games.', '好上手的拍類運動，節奏快的雙打比賽。', 'Môn thể thao dùng vợt dễ học với các trận đôi nhịp độ nhanh.'),
+    schoolIds: [],
+  },
+  {
+    id: 'musical-theatre', groupId: 'performing', emoji: '🎭',
+    name: b('Musical Theatre Club', '音樂劇社', 'Câu lạc bộ nhạc kịch'),
+    description: b('Singing, acting, and stage performance in one show.', '把歌唱、表演與舞台呈現結合在一場演出。', 'Ca hát, diễn xuất và biểu diễn sân khấu trong một chương trình.'),
+    schoolIds: [],
+  },
+  {
+    id: 'magic-club', groupId: 'performing', emoji: '🪄',
+    name: b('Magic & Illusion Club', '魔術社', 'Câu lạc bộ ảo thuật'),
+    description: b('Card tricks, sleight of hand, and stage confidence.', '紙牌魔術、手法技巧與舞台自信。', 'Mánh bài, kỹ thuật tay và sự tự tin trên sân khấu.'),
+    schoolIds: [],
+  },
+  {
+    id: 'cultural-dance', groupId: 'performing', emoji: '🩰',
+    name: b('Cultural Dance Club', '文化舞蹈社', 'Câu lạc bộ múa văn hóa'),
+    description: b('Traditional and folk dances from different cultures.', '來自不同文化的傳統與民俗舞蹈。', 'Các điệu múa truyền thống và dân gian từ nhiều nền văn hóa.'),
+    schoolIds: [],
+  },
+  {
+    id: 'spoken-word', groupId: 'performing', emoji: '🎤',
+    name: b('Spoken Word & Poetry Club', '朗誦與詩歌社', 'Câu lạc bộ thơ & đọc diễn cảm'),
+    description: b('Poetry, storytelling, and expressive performances.', '詩歌、說故事與富有表現力的演出。', 'Thơ, kể chuyện và biểu diễn giàu cảm xúc.'),
+    schoolIds: [],
+  },
+  {
+    id: 'ukulele', groupId: 'music', emoji: '🎸',
+    name: b('Ukulele Club', '烏克麗麗社', 'Câu lạc bộ ukulele'),
+    description: b('Easy chords, sing-alongs, and small group jams.', '簡單和弦、一起唱歌與小組合奏。', 'Hợp âm dễ, cùng hát và chơi nhạc theo nhóm nhỏ.'),
+    schoolIds: [],
+  },
+  {
+    id: 'percussion', groupId: 'music', emoji: '🥁',
+    name: b('Percussion & Drums Club', '打擊樂與鼓社', 'Câu lạc bộ trống & nhạc cụ gõ'),
+    description: b('Rhythm drills, drum circles, and ensemble beats.', '節奏練習、鼓圈與合奏節拍。', 'Luyện nhịp, vòng tròn trống và hòa tấu tiết tấu.'),
+    schoolIds: [],
+  },
+  {
+    id: 'songwriting', groupId: 'music', emoji: '🎼',
+    name: b('Songwriting Club', '歌曲創作社', 'Câu lạc bộ sáng tác nhạc'),
+    description: b('Lyrics, melodies, and sharing original songs.', '歌詞、旋律與分享原創歌曲。', 'Lời bài hát, giai điệu và chia sẻ những ca khúc tự sáng tác.'),
+    schoolIds: [],
+  },
+  {
+    id: 'kpop-vocal', groupId: 'music', emoji: '🎧',
+    name: b('K-Pop Vocal & Performance Club', 'K-Pop 歌唱與表演社', 'Câu lạc bộ hát & biểu diễn K-Pop'),
+    description: b('Vocal practice, harmonies, and K-Pop stage covers.', '歌唱練習、和聲與 K-Pop 舞台翻唱。', 'Luyện hát, hòa âm và cover sân khấu K-Pop.'),
+    schoolIds: [],
+  },
+  {
+    id: 'math-club', groupId: 'academic', emoji: '🧮',
+    name: b('Math Club', '數學社', 'Câu lạc bộ toán học'),
+    description: b('Puzzles, contests, and creative problem solving.', '謎題、競賽與創意思考解題。', 'Câu đố, cuộc thi và giải quyết vấn đề sáng tạo.'),
+    schoolIds: [],
+  },
+  {
+    id: 'creative-writing', groupId: 'academic', emoji: '✍️',
+    name: b('Creative Writing Club', '創意寫作社', 'Câu lạc bộ viết sáng tạo'),
+    description: b('Stories, poems, and sharing your own writing.', '故事、詩與分享自己的作品。', 'Truyện, thơ và chia sẻ những bài viết của riêng bạn.'),
+    schoolIds: [],
+  },
+  {
+    id: 'environmental-science', groupId: 'academic', emoji: '🌍',
+    name: b('Environmental Science Club', '環境科學社', 'Câu lạc bộ khoa học môi trường'),
+    description: b('Climate, ecosystems, and hands-on eco projects.', '氣候、生態系與動手做環保專題。', 'Khí hậu, hệ sinh thái và các dự án môi trường thực hành.'),
+    schoolIds: [],
+  },
+  {
+    id: 'history-society', groupId: 'academic', emoji: '🏺',
+    name: b('History Society', '歷史社', 'Câu lạc bộ lịch sử'),
+    description: b('Stories from the past, artifacts, and history games.', '過去的故事、文物與歷史遊戲。', 'Những câu chuyện quá khứ, hiện vật và trò chơi lịch sử.'),
+    schoolIds: [],
+  },
+  {
+    id: 'entrepreneurship', groupId: 'academic', emoji: '💡',
+    name: b('Entrepreneurship Club', '創業與創新社', 'Câu lạc bộ khởi nghiệp'),
+    description: b('Business ideas, teamwork, and simple startup projects.', '商業點子、團隊合作與簡單的新創專案。', 'Ý tưởng kinh doanh, làm việc nhóm và các dự án khởi nghiệp đơn giản.'),
+    schoolIds: [],
+  },
+  {
+    id: 'public-speaking', groupId: 'academic', emoji: '🎙️',
+    name: b('Public Speaking Club', '演講社', 'Câu lạc bộ hùng biện'),
+    description: b('Confidence, storytelling, and speaking on stage.', '自信、說故事與舞台表達。', 'Sự tự tin, kể chuyện và nói trước đám đông.'),
+    schoolIds: [],
+  },
+  {
+    id: 'quiz-bowl', groupId: 'academic', emoji: '❓',
+    name: b('Quiz Bowl & Trivia Club', '知識問答社', 'Câu lạc bộ đố vui kiến thức'),
+    description: b('Fast-paced trivia, teamwork, and friendly competitions.', '快節奏問答、團隊合作與友善競賽。', 'Đố vui nhanh, làm việc nhóm và các cuộc thi thân thiện.'),
+    schoolIds: [],
+  },
+  {
+    id: 'model-un', groupId: 'academic', emoji: '🌐',
+    name: b('Model United Nations (MUN)', '模擬聯合國社', 'Câu lạc bộ Mô phỏng Liên Hợp Quốc'),
+    description: b('Diplomacy, global issues, and respectful debate.', '外交、全球議題與有禮辯論。', 'Ngoại giao, các vấn đề toàn cầu và tranh luận tôn trọng.'),
+    schoolIds: [],
+  },
+  {
+    id: 'calligraphy', groupId: 'arts', emoji: '🖋️',
+    name: b('Calligraphy & Lettering Club', '書法與字體設計社', 'Câu lạc bộ thư pháp & chữ viết'),
+    description: b('Beautiful letters, brush strokes, and creative fonts.', '漂亮字體、筆畫練習與創意字型。', 'Chữ viết đẹp, nét bút và kiểu chữ sáng tạo.'),
+    schoolIds: [],
+  },
+  {
+    id: 'animation', groupId: 'arts', emoji: '🎞️',
+    name: b('Animation Club', '動畫社', 'Câu lạc bộ hoạt hình'),
+    description: b('Stop-motion, 2D sketches, and short animated stories.', '定格動畫、2D 草圖與短篇動畫故事。', 'Hoạt hình stop-motion, phác thảo 2D và truyện hoạt hình ngắn.'),
+    schoolIds: [],
+  },
+  {
+    id: 'film-making', groupId: 'arts', emoji: '🎬',
+    name: b('Film Making Club', '影片製作社', 'Câu lạc bộ làm phim'),
+    description: b('Script, shoot, and edit short films with friends.', '編劇、拍攝並和朋友一起剪輯短片。', 'Viết kịch bản, quay và dựng phim ngắn cùng bạn bè.'),
+    schoolIds: [],
+  },
+  {
+    id: 'pottery', groupId: 'arts', emoji: '🏺',
+    name: b('Pottery & Ceramics Club', '陶藝社', 'Câu lạc bộ gốm'),
+    description: b('Clay shaping, glazing, and handmade pottery.', '黏土塑形、上釉與手作陶器。', 'Nặn đất sét, tráng men và làm gốm thủ công.'),
+    schoolIds: [],
+  },
+  {
+    id: 'graphic-design', groupId: 'arts', emoji: '🖥️',
+    name: b('Graphic Design Club', '平面設計社', 'Câu lạc bộ thiết kế đồ họa'),
+    description: b('Posters, logos, and digital design basics.', '海報、標誌與數位設計基礎。', 'Áp phích, logo và kiến thức cơ bản về thiết kế số.'),
+    schoolIds: [],
+  },
+  {
+    id: 'handicraft', groupId: 'arts', emoji: '🧶',
+    name: b('Handicraft Club', '手工藝社', 'Câu lạc bộ thủ công'),
+    description: b('DIY crafts, gifts, and creative handmade projects.', 'DIY 手作、禮物與創意手作專案。', 'Đồ thủ công tự làm, quà tặng và các dự án handmade sáng tạo.'),
+    schoolIds: [],
+  },
+  {
+    id: 'fashion-design', groupId: 'arts', emoji: '👗',
+    name: b('Fashion & Upcycling Club', '時尚與再造設計社', 'Câu lạc bộ thời trang & tái chế'),
+    description: b('Design outfits, restyle clothes, and upcycle materials.', '設計服裝、改造衣物與材料再利用。', 'Thiết kế trang phục, làm mới quần áo và tái chế vật liệu.'),
+    schoolIds: [],
+  },
+  {
+    id: 'manga-art', groupId: 'arts', emoji: '✏️',
+    name: b('Manga & Illustration Club', '漫畫與插畫社', 'Câu lạc bộ manga & minh họa'),
+    description: b('Character design, comics, and illustration practice.', '角色設計、漫畫與插畫練習。', 'Thiết kế nhân vật, truyện tranh và luyện minh họa.'),
+    schoolIds: [],
+  },
+  {
+    id: 'eco-club', groupId: 'service', emoji: '♻️',
+    name: b('Eco & Sustainability Club', '環保與永續社', 'Câu lạc bộ xanh & bền vững'),
+    description: b('Recycling, campus cleanups, and green projects.', '回收、校園清潔與綠色專案。', 'Tái chế, dọn dẹp khuôn viên và các dự án xanh.'),
+    schoolIds: [],
+  },
+  {
+    id: 'peer-mentoring', groupId: 'service', emoji: '🤝',
+    name: b('Peer Mentoring Club', '同儕輔導社', 'Câu lạc bộ cố vấn đồng trang lứa'),
+    description: b('Support classmates, study buddies, and friendly guidance.', '支持同學、讀書夥伴與友善協助。', 'Hỗ trợ bạn học, bạn học cùng và hướng dẫn thân thiện.'),
+    schoolIds: [],
+  },
+  {
+    id: 'community-service', groupId: 'service', emoji: '🫶',
+    name: b('Community Service Club', '社區服務社', 'Câu lạc bộ phục vụ cộng đồng'),
+    description: b('Volunteer projects and helping the local community.', '志工專案與幫助在地社區。', 'Các dự án tình nguyện và giúp đỡ cộng đồng địa phương.'),
+    schoolIds: [],
+  },
+  {
+    id: 'first-aid', groupId: 'service', emoji: '⛑️',
+    name: b('First Aid & Safety Club', '急救與安全社', 'Câu lạc bộ sơ cứu & an toàn'),
+    description: b('Basic first aid, safety drills, and emergency readiness.', '基本急救、安全演練與緊急應變準備。', 'Sơ cứu cơ bản, diễn tập an toàn và sẵn sàng ứng phó khẩn cấp.'),
+    schoolIds: [],
+  },
+  {
+    id: 'library-helpers', groupId: 'service', emoji: '📖',
+    name: b('Library Helpers Club', '圖書館服務社', 'Câu lạc bộ tình nguyện thư viện'),
+    description: b('Book care, reading events, and library support.', '書籍整理、閱讀活動與圖書館協助。', 'Chăm sóc sách, sự kiện đọc sách và hỗ trợ thư viện.'),
+    schoolIds: [],
+  },
+  {
+    id: 'campus-media-team', groupId: 'service', emoji: '📣',
+    name: b('Campus Media Team', '校園媒體小組', 'Đội truyền thông học đường'),
+    description: b('School news, announcements, and event coverage.', '校園新聞、公告與活動報導。', 'Tin tức trường, thông báo và đưa tin sự kiện.'),
+    schoolIds: [],
+  },
+  {
+    id: 'green-school', groupId: 'service', emoji: '🌿',
+    name: b('Green School Project', '綠色校園專案社', 'Dự án trường học xanh'),
+    description: b('Tree planting, waste reduction, and green campaigns.', '植樹、減廢與綠色行動。', 'Trồng cây, giảm rác thải và các chiến dịch xanh.'),
+    schoolIds: [],
+  },
 ];
+
+// Assign each club to one school for demo/color-coding.
+// Balanced & deterministic: sorted clubs are distributed round-robin across schools.
+// The SCHOOLS list itself is unchanged.
+const _schoolIds = SCHOOLS.map((s) => s.id);
+const _sortedClubs = [...CLUBS].sort((a, b) => a.id.localeCompare(b.id));
+_sortedClubs.forEach((club, i) => {
+  club.schoolIds = [_schoolIds[i % _schoolIds.length]];
+});
 
 // Cleaned demo events (no fake clubs)
 export const SEED_EVENTS = [];
@@ -353,7 +578,7 @@ export const getClubByHobby = (hobbyId) => CLUBS.find((c) => c.hobbyId === hobby
 
 // Filter clubs by school id:
 export const getClubsForSchool = (schoolId) =>
-  CLUBS.filter((c) => !schoolId || c.schoolIds.includes(schoolId));
+  CLUBS.filter((c) => !schoolId || !c.schoolIds || c.schoolIds.includes(schoolId));
 
 const CATEGORY_TO_GROUP = {
   crafts: 'arts',
@@ -372,3 +597,24 @@ export function communityUrlForCategory(category) {
   const groupId = CATEGORY_TO_GROUP[category];
   return groupId ? `/community?group=${groupId}` : '/community';
 }
+
+export function getClubSchoolId(club) {
+  return club?.schoolIds?.[0] ?? null;
+}
+
+// Stable color per school for badges/color-coding.
+export function schoolColor(schoolId) {
+  if (!schoolId) {
+    return { hue: 210, soft: 'hsl(210 20% 92%)', border: 'hsl(210 15% 55%)', text: 'hsl(210 25% 30%)' };
+  }
+  let h = 0;
+  for (let i = 0; i < schoolId.length; i += 1) h = (h * 31 + schoolId.charCodeAt(i)) | 0;
+  const hue = ((h % 360) + 360) % 360;
+  return {
+    hue,
+    soft: `hsl(${hue} 70% 93%)`,
+    border: `hsl(${hue} 55% 48%)`,
+    text: `hsl(${hue} 55% 28%)`,
+  };
+}
+

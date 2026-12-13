@@ -6,7 +6,9 @@ export const MAX_POST_LENGTH = 280;
 
 // `profiles!posts_author_id_fkey` names the exact link to follow (the post's author).
 // Without it, Supabase sees several routes to profiles (author, likers, reporters) and refuses.
-const POSTS_SELECT =
+const POSTS_SELECT_BASE =
+  'id, club_id, school_id, author_id, text, created_at, profiles!posts_author_id_fkey(nickname), likes(user_id)';
+const POSTS_SELECT_FULL =
   'id, club_id, school_id, author_id, text, created_at, pinned, profiles!posts_author_id_fkey(nickname), likes(user_id)';
 
 const MEMBERSHIPS_SELECT =
@@ -19,8 +21,21 @@ export function useCommunityData() {
   const [actionError, setActionError] = useState(false);
 
   const reload = useCallback(async () => {
-    const [postsRes, memRes, repRes, staffRes] = await Promise.all([
-      supabase.from('posts').select(POSTS_SELECT).order('created_at', { ascending: false }).limit(200),
+    // Try the full select (with pinned). Fall back if the column doesn't exist yet.
+    let postsRes = await supabase
+      .from('posts')
+      .select(POSTS_SELECT_FULL)
+      .order('created_at', { ascending: false })
+      .limit(200);
+    if (postsRes.error && (postsRes.error.message || '').toLowerCase().includes('pinned')) {
+      postsRes = await supabase
+        .from('posts')
+        .select(POSTS_SELECT_BASE)
+        .order('created_at', { ascending: false })
+        .limit(200);
+    }
+
+    const [memRes, repRes, staffRes] = await Promise.all([
       supabase.from('memberships').select(MEMBERSHIPS_SELECT),
       supabase.from('reports').select('post_id'), // the rules only return YOUR reports
       supabase.rpc('staff_ids'),
@@ -45,7 +60,11 @@ export function useCommunityData() {
   }, []);
 
   useEffect(() => {
-    reload();
+    // Defer so setState happens outside the effect body (react-hooks/set-state-in-effect).
+    const timer = setTimeout(() => {
+      void reload();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [reload]);
 
   const retry = () => {
@@ -102,15 +121,16 @@ export function useCommunityData() {
   const addPost = async (clubId, text, pinned = false) => {
     const clean = text.trim().slice(0, MAX_POST_LENGTH);
     if (!clean || !profile) return;
-    await run(
-      supabase.from('posts').insert({
-        club_id: clubId,
-        school_id: profile.school_id,
-        author_id: userId,
-        text: clean,
-        pinned: Boolean(pinned) && isStaff, // the database also enforces this
-      })
-    );
+    const row = {
+      club_id: clubId,
+      school_id: profile.school_id,
+      author_id: userId,
+      text: clean,
+    };
+    // Only include `pinned` when explicitly requested so older schemas
+    // without the column keep working for regular posts.
+    if (pinned && isStaff) row.pinned = true;
+    await run(supabase.from('posts').insert(row));
   };
 
   const setPinned = (postId, pinned) =>

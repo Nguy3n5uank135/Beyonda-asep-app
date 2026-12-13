@@ -38,7 +38,7 @@ export default function ClubPage() {
     );
   }
 
-  const group = getGroup(club.groupId);
+  const group = getGroup(club.groupId) || { hue: 210, emoji: '📌', name: { en: 'Club', 'zh-TW': '社團' } };
   const isJoined = community.joined.includes(club.id);
   const memberCount = getMembers(community, club.id).length;
   const isOfferedAtMySchool = !community.schoolId || club.schoolIds.includes(community.schoolId);
@@ -98,19 +98,21 @@ export default function ClubPage() {
             <p className="cm-muted">👥 {t('community.members', { n: memberCount })}</p>
           </section>
 
-          <section className="cm-card">
-            <h2 className="cm-section-title">{t('community.schoolsOffering')}</h2>
-            <div className="cm-pills" style={{ margin: 0 }}>
-              {club.schoolIds.map((sid) => {
-                const s = getSchool(sid);
-                return s ? (
-                  <span key={sid} className={sid === community.schoolId ? 'cm-tag cm-tag-accent' : 'cm-tag'}>
-                    {localize(s.name)}
-                  </span>
-                ) : null;
-              })}
-            </div>
-          </section>
+          {club.schoolIds?.length > 0 && (
+            <section className="cm-card">
+              <h2 className="cm-section-title">{t('community.schoolsOffering')}</h2>
+              <div className="cm-pills" style={{ margin: 0 }}>
+                {club.schoolIds.map((sid) => {
+                  const s = getSchool(sid);
+                  return s ? (
+                    <span key={sid} className={sid === community.schoolId ? 'cm-tag cm-tag-accent' : 'cm-tag'}>
+                      {localize(s.name)}
+                    </span>
+                  ) : null;
+                })}
+              </div>
+            </section>
+          )}
 
           <section className="cm-card">
             <h2 className="cm-section-title">{t('community.rulesTitle')}</h2>

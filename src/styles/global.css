@@ -133,6 +133,8 @@ body {
 
 .lang-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
   padding: 3px;
   background: var(--color-bg);
   border-radius: 10px;
@@ -154,6 +156,23 @@ body {
   color: var(--color-primary);
   font-weight: 600;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.lang-switcher--compact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.lang-switcher--compact .lang-switcher__btn {
+  padding: 5px 2px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .buddy-widget {
@@ -788,7 +807,7 @@ body {
 @media (max-width: 899px) {
   .cm-side--clubs { order: -1; }
   .cm-side--clubs .cm-club-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-  .cm-side--clubs .cm-club-row { flex: 0 0 auto; }
+  .cm-side--clubs .cm-club-row { flex: 0 0 260px; max-width: 260px; align-items: flex-start; }
 }
 
 /* pills: group filter and school scope */
@@ -830,14 +849,77 @@ body {
 .cm-club-row {
   display: flex; align-items: center; gap: 10px; padding: 6px 8px;
   border-radius: 10px; text-decoration: none; color: inherit;
+  border: 1px solid transparent;
 }
-.cm-club-row:hover { background: rgba(128, 128, 128, 0.15); }
+.cm-club-row:hover { background: rgba(128, 128, 128, 0.12); }
+.cm-club-row.is-mine {
+  background: var(--school-soft, rgba(128, 128, 128, 0.06));
+  border-color: var(--school-border, rgba(128, 128, 128, 0.25));
+}
 .cm-club-icon, .cm-avatar {
   display: grid; place-items: center; flex: none; border-radius: 50%;
   background: hsl(var(--hue) 60% 90%); border: 2px solid hsl(var(--hue) 70% 50%);
 }
 .cm-club-icon { width: 36px; height: 36px; }
+.cm-club-main { min-width: 0; display: block; }
 .cm-club-name { font-weight: 600; }
+.cm-school-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--school-text, #444);
+  background: var(--school-soft, rgba(128, 128, 128, 0.12));
+  border: 1px solid var(--school-border, rgba(128, 128, 128, 0.3));
+  max-width: 100%;
+  white-space: normal;
+}
+
+.cm-school-filter {
+  margin: 8px 0 10px;
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(128, 128, 128, 0.04);
+}
+.cm-school-filter summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  user-select: none;
+}
+.cm-school-filter-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.cm-school-filter-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--school-border, rgba(128, 128, 128, 0.3));
+  background: var(--school-soft, rgba(128, 128, 128, 0.08));
+  color: var(--school-text, inherit);
+}
+.cm-school-filter-item input {
+  margin-top: 2px;
+  flex: none;
+}
+.cm-school-filter-item.is-off {
+  opacity: 0.45;
+  background: transparent;
+}
 
 /* club page header */
 .cm-banner {
@@ -868,25 +950,9 @@ body {
   border: none; border-bottom: 3px solid transparent; padding: 8px 12px;
 }
 .cm-tab.active { border-bottom-color: currentColor; font-weight: 700; }
+.cm-tabs--clubs { margin-top: 0; gap: 2px; }
+.cm-tabs--clubs .cm-tab { padding: 8px 10px; font-size: 0.9rem; }
 /* ---------- Community login ---------- */
 .cm-auth { max-width: 460px; margin: 0 auto; }
 .cm-underline { text-decoration: underline; opacity: 1; }
 .cm-auth .btn { margin-top: 8px; }
-.cm-post.is-pinned { border-color: var(--cm-accent); border-width: 2px; }
-/* Language Dropdown */
-.lang-switcher__select {
-  width: 100%;
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  outline: none;
-}
-.lang-switcher__select:focus {
-  border-color: var(--color-primary);
-}

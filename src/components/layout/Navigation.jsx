@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   { to: '/hobbies', key: 'hobbies', icon: '🎨' },
   { to: '/community', key: 'community', icon: '💬' },
   { to: '/buddy', key: 'buddy', icon: '🐾' },
+  { to: '/checkin', key: 'checkin', icon: '✅' },
   { to: '/settings', key: 'settings', icon: '⚙️' },
 ];
 
@@ -34,7 +35,7 @@ export default function Navigation() {
       </ul>
 
       <div className="sidebar__footer">
-        <LanguageSwitcher />
+        <LanguageSwitcher compact />
       </div>
     </nav>
   );

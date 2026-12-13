@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
 import { ALL_HOBBIES, HOBBY_CATEGORIES, getRandomHobby } from './uncommonHobbies';
-import { hobbyLabel } from './hobbyNames';
 import { communityUrlForCategory } from '../community/communityData';
 
-// Link to the Explore page with the search box pre-filled (English name).
+// Link to the Explore page with the search box pre-filled.
 const exploreUrl = (name) => `/hobbies/explore?q=${encodeURIComponent(name)}`;
 
 export default function HobbyFinderPage() {
@@ -38,12 +37,14 @@ export default function HobbyFinderPage() {
 }
 
 function SurpriseMode() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
 
   const [result, setResult] = useState(null);   // the hobby we landed on
-  const [flicker, setFlicker] = useState('');   // English names shown during the animation
+  const [flicker, setFlicker] = useState('');   // names shown during the animation
   const [spinning, setSpinning] = useState(false);
 
+  // While spinning: swap the shown name every 70ms, stop after 900ms.
+  // The returned cleanup function clears both timers.
   useEffect(() => {
     if (!spinning) return;
     const tick = setInterval(() => setFlicker(getRandomHobby().name), 70);
@@ -55,12 +56,11 @@ function SurpriseMode() {
   }, [spinning]);
 
   function handleSpin() {
-    setResult(getRandomHobby(result?.name));
+    setResult(getRandomHobby(result?.name)); // decided now, revealed after the animation
     setSpinning(true);
   }
 
-  const shownName = spinning ? flicker : result?.name;
-  const shown = shownName ? hobbyLabel(shownName, lang) : null;
+  const shown = spinning ? flicker : result?.name;
 
   return (
     <div className="card spinner">
@@ -110,16 +110,16 @@ function SurpriseMode() {
 }
 
 function BrowseMode() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const [text, setText] = useState('');
   const [category, setCategory] = useState('all');
 
+  // Derived, not stored: recalculated on every render.
   const needle = text.trim().toLowerCase();
   const filtered = ALL_HOBBIES.filter(
     (hobby) =>
       (category === 'all' || hobby.category === category) &&
-      (hobby.name.toLowerCase().includes(needle) ||
-        hobbyLabel(hobby.name, lang).toLowerCase().includes(needle))
+      hobby.name.toLowerCase().includes(needle)
   );
 
   return (
@@ -157,7 +157,7 @@ function BrowseMode() {
         <div className="hobby-pills">
           {filtered.map((hobby) => (
             <Link key={hobby.name} to={exploreUrl(hobby.name)} className="hobby-pill">
-              {hobbyLabel(hobby.name, lang)}
+              {hobby.name}
               {hobby.needsSupervision && (
                 <span title={t('finder.supervision')} aria-label={t('finder.supervision')}>
                   {' '}⚠️

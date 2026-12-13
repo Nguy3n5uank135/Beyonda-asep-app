@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './buddy.css';
 import { useLanguage } from '../../i18n/useLanguage';
 import { isSupabaseConfigured } from '../../lib/supabaseClient';
@@ -147,7 +148,16 @@ export default function BuddyPage() {
       <ul className="bd-list">
         {matches.map((m) => (
           <li key={m.buddy_id} className="bd-card">
-            <strong>{m.nickname}</strong>
+            <div className="bd-match-head">
+              <strong>{m.nickname}</strong>
+              <Link
+                to={`/buddy/chat/${m.buddy_id}`}
+                state={{ nickname: m.nickname }}
+                className="bd-btn bd-btn--small"
+              >
+                💬 {localize(UI.message)}
+              </Link>
+            </div>
             <p>
               {localize(UI.bothLike)}: {names(m.shared_interests, INTERESTS)}
             </p>

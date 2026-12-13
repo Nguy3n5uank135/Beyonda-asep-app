@@ -1,129 +1,54 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-import * as enMod from "./en";
-import * as zhTWMod from "./zh-TW";
-import * as viMod from "./vi";
-import * as idMod from "./id";
-import * as koMod from "./ko";
-import { EXTRA_UI, DATA_TR } from "./extra";
-import { MORE_UI, MORE_DATA } from "./more";
+import { useState, useEffect, useCallback } from 'react';
+import { LanguageContext } from './languageContext';
+import en from './en';
+import zhTW from './zh-TW';
+import vi from './vi';
+import ko from './ko';
+import id from './id';
+import th from './th';
 
-function unwrap(mod, namedKey) {
-  if (!mod) return {};
-  return mod[namedKey] || mod.default || mod;
+const dictionaries = { en, 'zh-TW': zhTW, vi, ko, id, th };
+const STORAGE_KEY = 'asep.language';
+
+// Follows a path like "nav.feed" through nested objects.
+function lookup(dictionary, key) {
+  return key.split('.').reduce((obj, part) => obj?.[part], dictionary);
 }
 
-export const AVAILABLE_LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "zh-TW", label: "繁體中文" },
-  { code: "vi", label: "Tiếng Việt" },
-  { code: "id", label: "Bahasa Indonesia" },
-  { code: "ko", label: "한국어" },
-];
-
-const DICTIONARIES = {
-  en: unwrap(enMod, "en"),
-  "zh-TW": unwrap(zhTWMod, "zhTW"),
-  vi: unwrap(viMod, "vi"),
-  id: unwrap(idMod, "id"),
-  ko: unwrap(koMod, "ko"),
-};
-
-export const LanguageContext = createContext(null);
-const STORAGE_KEY = "asep.language";
-
-function resolveKey(obj, path) {
-  if (!obj || !path) return undefined;
-  let cur = obj;
-  for (const part of path.split(".")) {
-    if (cur == null || typeof cur !== "object") return undefined;
-    cur = cur[part];
-  }
-  return typeof cur === "string" ? cur : undefined;
-}
-
-// dictionary first, then extra.js
-function lookup(key, code) {
-  const fromDict = resolveKey(DICTIONARIES[code], key);
-  if (fromDict !== undefined) return fromDict;
-  return EXTRA_UI[key]?.[code] ?? MORE_UI[key]?.[code];
-}
-
-export function translate(key, lang, params) {
-  let val = lookup(key, lang);
-  if (val === undefined && lang !== "en") val = lookup(key, "en");
-  if (val === undefined) return key;
-  if (params && typeof params === "object") {
-    Object.entries(params).forEach(([k, v]) => {
-      val = val.replaceAll(`{${k}}`, String(v));
-    });
-  }
-  return val;
-}
-
-// Works for {en, 'zh-TW'} data objects AND plain dictionary keys.
-export function localize(val, lang = "en") {
-  if (!val) return "";
-  if (typeof val === "string") return translate(val, lang);
-  if (typeof val === "object") {
-    if (val[lang]) return val[lang];
-    const en = val.en;
-    const hit = DATA_TR[lang]?.[en] ?? MORE_DATA[lang]?.[en];
-    return hit || en || Object.values(val)[0] || "";
-  }
-  return String(val);
+function getInitialLanguage() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved in dictionaries ? saved : 'en';
 }
 
 export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(() => {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && DICTIONARIES[saved]) return saved;
-    return "en";
-  } catch {
-    return "en";
-  }
-});
+  const [language, setLanguage] = useState(getInitialLanguage);
 
-  const setLang = (next) => {
-    if (!DICTIONARIES[next]) return;
-    setLangState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {}
-  };
-
+  // Runs whenever `language` changes: remember it and update <html lang>.
   useEffect(() => {
-    try {
-      document.documentElement.lang = lang;
-    } catch {}
-  }, [lang]);
+    localStorage.setItem(STORAGE_KEY, language);
+    document.documentElement.lang = language;
+  }, [language]);
 
-  const value = useMemo(
-    () => ({
-      lang,
-      setLang,
-      t: (key, params) => translate(key, lang, params),
-      localize: (val) => localize(val, lang),
-      languages: AVAILABLE_LANGUAGES,
-    }),
-    [lang]
+  // t("nav.feed")                          -> UI text from the dictionaries
+  // t("finder.showing", { shown: 3 })      -> fills {shown} placeholders in the text
+  const t = useCallback(
+    (key, params) => {
+      const text = lookup(dictionaries[language], key) ?? lookup(en, key) ?? key;
+      if (!params) return text;
+      return text.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? `{${name}}`);
+    },
+    [language]
   );
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-}
+  // localize({ en: "Hi", "zh-TW": "你好" }) -> for bilingual *data* (content items)
+  const localize = useCallback(
+    (field) => (typeof field === 'string' ? field : field?.[language] ?? field?.en ?? ''),
+    [language]
+  );
 
-export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) {
-    return {
-      lang: "en",
-      setLang: () => {},
-      t: (key, params) => translate(key, "en", params),
-      localize: (val) => localize(val, "en"),
-      languages: AVAILABLE_LANGUAGES,
-    };
-  }
-  return ctx;
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t, localize }}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
-
-export default LanguageProvider;
