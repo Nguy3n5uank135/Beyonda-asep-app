@@ -1,10 +1,1 @@
-import { useContext } from 'react';
-import { LanguageContext } from './languageContext';
-
-export function useLanguage() {
-  const value = useContext(LanguageContext);
-  if (!value) {
-    throw new Error('useLanguage must be used inside <LanguageProvider>');
-  }
-  return value;
-}
+export { useLanguage, localize, useLanguage as default } from "./LanguageProvider";

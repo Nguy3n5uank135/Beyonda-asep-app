@@ -1,81 +1,68 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../../i18n/useLanguage';
-import { useMascot } from './useMascot';
-import { MOODS } from './mascotData';
 import MascotAvatar from './MascotAvatar';
+import { CHIPS, HELPLINES, MOODS, UI } from './mascotData';
+import { useMascot } from './useMascot';
+import { useSay } from './useSay';
 
-const QUICK = ['Hobby', 'Bored', 'People', 'Mood', 'Time'];
-
-function MascotLink({ to, children }) {
-  if (/^https?:\/\//.test(to)) {
-    return (
-      <a className="mascot-link" href={to} target="_blank" rel="noopener noreferrer">
-        {children}
-      </a>
-    );
-  }
+function Helplines({ say }) {
+  if (HELPLINES.length === 0) return <p className="mc-help">{say(UI.noHelplines)}</p>;
   return (
-    <Link className="mascot-link" to={to.startsWith('#') ? to.slice(1) : to}>
-      {children}
-    </Link>
+    <ul className="mc-help">
+      {HELPLINES.map((h, i) => (
+        <li key={i}>
+          {say(h.name)}: {h.contact}
+        </li>
+      ))}
+    </ul>
   );
 }
 
-export default function MascotChat({ compact = false }) {
-  const { t } = useLanguage();
-  const { messages, ask, chooseMood, extend, tm, mood } = useMascot();
+export default function MascotChat() {
+  const { messages, send, sendChip, pickMood, close } = useMascot();
+  const say = useSay();
+  const [draft, setDraft] = useState('');
   const listRef = useRef(null);
+  const lastId = messages.length ? messages[messages.length - 1].id : null;
 
+  // Keep the newest message in view (scroll the chat box, not the page).
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages]);
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    send(draft);
+    setDraft('');
+  }
+
   return (
-    <div className={`mascot-chat${compact ? ' is-compact' : ''}`}>
-      <div className="mascot-msgs" ref={listRef} aria-live="polite">
+    <div className="mc-chat">
+      <div className="mc-list" ref={listRef} aria-live="polite">
         {messages.map((m) => (
-          <div key={m.id} className={`mascot-row${m.from === 'me' ? ' is-mine' : ''}`}>
-            {m.from === 'mascot' && (
-              <span className="mascot-avatar">
-                <MascotAvatar size={34} mood={mood} />
-              </span>
-            )}
-            <div className="mascot-bubble">
-              <p>{m.textKey ? tm(m.textKey) : m.text}</p>
-
-              {m.links?.length > 0 && (
-                <div className="mascot-links">
-                  {m.links.map((l) => (
-                    <MascotLink key={l.labelKey + l.to} to={l.to}>
-                      {t(`mascot.${l.labelKey}`)}
-                    </MascotLink>
-                  ))}
-                </div>
+          <div key={m.id} className={`mc-row mc-${m.from}`}>
+            {m.from === 'mascot' && <MascotAvatar size={28} />}
+            <div className="mc-bubble">
+              <p>{m.raw ?? say(m.text)}</p>
+              {m.link && (
+                <Link className="mc-link" to={m.link.to} onClick={close}>
+                  {say(m.link.label)} →
+                </Link>
               )}
-
-              {m.picker && !m.used && (
-                <div className="mascot-moods">
-                  {MOODS.map((md) => (
+              {m.showHelplines && <Helplines say={say} />}
+              {m.moodPicker && m.id === lastId && (
+                <div className="mc-moods" role="group" aria-label={say(UI.moodLabel)}>
+                  {MOODS.map((mood) => (
                     <button
-                      key={md.value}
+                      key={mood.level}
                       type="button"
-                      aria-label={t(`mascot.mood${md.value}`)}
-                      title={t(`mascot.mood${md.value}`)}
-                      onClick={() => chooseMood(md.value)}
+                      className="mc-mood"
+                      onClick={() => pickMood(mood.level)}
                     >
-                      {md.emoji}
+                      {mood.emoji}
                     </button>
                   ))}
-                </div>
-              )}
-
-              {m.action === 'extend' && !m.used && (
-                <div className="mascot-links">
-                  <button type="button" className="mascot-extend" onClick={extend}>
-                    {t('mascot.extendBtn')}
-                  </button>
                 </div>
               )}
             </div>
@@ -83,13 +70,26 @@ export default function MascotChat({ compact = false }) {
         ))}
       </div>
 
-      <div className="mascot-quick">
-        {QUICK.map((k) => (
-          <button key={k} type="button" onClick={() => ask(k)}>
-            {t(`mascot.q${k}`)}
+      <div className="mc-chips">
+        {CHIPS.map((chip) => (
+          <button key={chip.id} type="button" className="mc-chip" onClick={() => sendChip(chip)}>
+            {say(chip.label)}
           </button>
         ))}
       </div>
+
+      <form className="mc-form" onSubmit={handleSubmit}>
+        <input
+          className="mc-input"
+          value={draft}
+          maxLength={200}
+          placeholder={say(UI.placeholder)}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <button type="submit" className="mc-btn">
+          {say(UI.send)}
+        </button>
+      </form>
     </div>
   );
 }

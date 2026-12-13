@@ -10,45 +10,34 @@ import CommunityPage from './features/community/CommunityPage';
 import ClubPage from './features/community/ClubPage';
 import BuddyPage from './features/buddy/BuddyPage';
 import SettingsPage from './features/settings/SettingsPage';
-import MascotProvider from './features/mascot/MascotProvider';
-import MascotWidget from './features/mascot/MascotWidget';
-import MascotPage from './features/mascot/MascotPage';
-
 
 export default function App() {
   return (
-    <HashRouter>
-      <AuthProvider>
-        <MascotProvider>
-          <Routes>
-            <Route element={<AppShell />}>
-              <Route index element={<Navigate to="/hobbies" replace />} />
+    // AuthProvider wraps everything, so Community and Buddy share one sign-in.
+    <AuthProvider>
+      <HashRouter>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<Navigate to="/hobbies" replace />} />
 
+            <Route path="hobbies" element={<HobbiesPage />} />
+            <Route path="hobbies/finder" element={<HobbyFinderPage />} />
+            <Route path="hobbies/explore" element={<ExplorePage />} />
+            <Route path="hobbies/:hobbyId" element={<HobbyKitPage />} />
 
-              <Route path="hobbies" element={<HobbiesPage />} />
-              <Route path="hobbies/finder" element={<HobbyFinderPage />} />
-              <Route path="hobbies/explore" element={<ExplorePage />} />
-              <Route path="hobbies/:hobbyId" element={<HobbyKitPage />} />
-
-
-              {/* CommunityLayout is the login gate; its <Outlet /> shows the child below */}
-              <Route path="community" element={<CommunityLayout />}>
-                <Route index element={<CommunityPage />} />
-                <Route path=":clubId" element={<ClubPage />} />
-              </Route>
-
-
-              <Route path="buddy" element={<BuddyPage />} />
-              <Route path="mascot" element={<MascotPage />} />
-              <Route path="settings" element={<SettingsPage />} />
-
-
-              <Route path="*" element={<Navigate to="/hobbies" replace />} />
+            {/* CommunityLayout is the login gate; its <Outlet /> shows the child below */}
+            <Route path="community" element={<CommunityLayout />}>
+              <Route index element={<CommunityPage />} />
+              <Route path=":clubId" element={<ClubPage />} />
             </Route>
-          </Routes>
-          <MascotWidget />
-        </MascotProvider>
-      </AuthProvider>
-    </HashRouter>
+
+            <Route path="buddy" element={<BuddyPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+
+            <Route path="*" element={<Navigate to="/hobbies" replace />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </AuthProvider>
   );
 }

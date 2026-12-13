@@ -1,108 +1,371 @@
 const b = (en, zh) => ({ en, 'zh-TW': zh });
 
-// Fictional schools only. The ids must match the `schools` table in Supabase.
+// The ids must match the `schools` table in Supabase.
 export const SCHOOLS = [
-  { id: 'riverside', name: b('Riverside Middle School', '河畔國中') },
-  { id: 'maple', name: b('Maple Grove Middle School', '楓林國中') },
-  { id: 'lakeview', name: b('Lakeview Middle School', '湖景國中') },
+  { id: 'kaohsiung-girls', name: b("Kaohsiung Municipal Kaohsiung Girls' Senior High School", '高雄市立高雄女子高級中學') },
+  { id: 'taren', name: b('Kaohsiung Municipal Taren Junior High School', '高雄市立大仁國民中學') },
+  { id: 'everest', name: b('Everest Primary, Secondary & High School', '越南聖母峰中學') },
+  { id: 'thanglong-xala', name: b('Hanoi Thanglong Xa La High School', '越南昇龍夏拉高中') },
+  { id: 'thanglong', name: b('Hanoi Thanglong School', '越南昇龍中學') },
+  { id: 'hoang-mai-star', name: b('Hoang Mai Star School', '越南黃梅匯星中學') },
+  { id: 'hanoi-star', name: b('Hanoi Star Primary and Secondary School', '越南河內星星中小學') },
+  { id: 'lawrence-ting', name: b('Lawrence S. Ting School', '越南丁善理紀念中學') },
+  { id: 'doan-thi-diem', name: b('Doan Thi Diem Secondary School', '越南段氏點中學') },
+  { id: 'labschool-cibubur', name: b('SMA Labschool Cibubur', '印尼希布布實驗中學') },
+  { id: 'labschool-jakarta', name: b('SMA Labschool Jakarta', '印尼雅加達實驗高級中學') },
+  { id: 'alazhar-41', name: b('SMP Al Azhar 41 Summarecon Serpong', '印尼伊斯蘭第41號中學') },
+  { id: 'alazhar-1', name: b('Al Azhar 1 Islamic Junior High School', '印尼雅加達伊斯蘭第一中學') },
+  { id: 'alazhar-28', name: b('SMP Islam Al Azhar 28 Cibinong', '印尼伊斯蘭第28號中學') },
+  { id: 'pup-lab', name: b('Polytechnic University of the Philippines Laboratory High School', '菲律賓理工大學附中') },
+  { id: 'dongducheon', name: b('Dongducheon Foreign Language High School', '韓國東豆川外國語高中') },
 ];
 
 export const GROUPS = [
-  { id: 'crafts', emoji: '🎨', hue: 20, name: b('Arts & crafts', '美術與手作') },
-  { id: 'dance', emoji: '💃', hue: 320, name: b('Dance & performing', '舞蹈與表演') },
-  { id: 'sports', emoji: '⚽', hue: 140, name: b('Sports', '運動') },
-  { id: 'music', emoji: '🎵', hue: 260, name: b('Music', '音樂') },
-  { id: 'games', emoji: '♟️', hue: 45, name: b('Games', '棋類與桌遊') },
-  { id: 'tech', emoji: '💻', hue: 200, name: b('Tech & making', '科技與創作') },
+  { id: 'sports', emoji: '⚽', hue: 140, name: b('Sports & Fitness', '體育與運動') },
+  { id: 'performing', emoji: '💃', hue: 320, name: b('Dance & Performing Arts', '舞蹈與表演藝術') },
+  { id: 'music', emoji: '🎵', hue: 260, name: b('Music & Orchestra', '音樂與樂團') },
+  { id: 'academic', emoji: '🔬', hue: 200, name: b('STEM, Tech & Academic', '科技、學術與創新') },
+  { id: 'arts', emoji: '🎨', hue: 20, name: b('Arts, Media & Life Skills', '藝術、媒體與生活') },
+  { id: 'service', emoji: '🤝', hue: 45, name: b('Leadership & Service', '自治、志工與領導') },
 ];
 
-// hobbyId links a club to a hobby kit.
 export const CLUBS = [
-  { id: 'origami', groupId: 'crafts', emoji: '🦢', hobbyId: 'origami',
-    name: b('Origami Club', '摺紙社'),
-    description: b('Fold paper into cranes, boxes and more. Beginners welcome.', '把紙摺成紙鶴、盒子和更多東西，歡迎新手。') },
-  { id: 'drawing', groupId: 'crafts', emoji: '🖌️',
-    name: b('Sketch & Paint', '素描與繪畫社'),
-    description: b('Draw, paint and share your work.', '一起畫畫、上色、分享作品。') },
-  { id: 'hiphop', groupId: 'dance', emoji: '🎤',
-    name: b('Hip-hop Crew', '街舞社'),
-    description: b('Learn routines and perform together.', '學習舞蹈編排，一起上台表演。') },
-  { id: 'drama', groupId: 'dance', emoji: '🎭',
-    name: b('Drama Club', '戲劇社'),
-    description: b('Acting, scripts and stage crew.', '表演、劇本和舞台工作人員。') },
-  { id: 'tabletennis', groupId: 'sports', emoji: '🏓', hobbyId: 'pingpong',
-    name: b('Table Tennis Club', '桌球社'),
-    description: b('Practice, doubles and friendly matches.', '練習、雙打和友誼賽。') },
-  { id: 'football', groupId: 'sports', emoji: '⚽',
-    name: b('Football Club', '足球社'),
-    description: b('Drills and matches for all levels.', '各種程度都能參加的練習和比賽。') },
-  { id: 'band', groupId: 'music', emoji: '🎸',
-    name: b('Band & Guitar', '樂團與吉他社'),
-    description: b('Jam, learn songs and form a band.', '一起演奏、學歌、組樂團。') },
-  { id: 'chess', groupId: 'games', emoji: '♟️',
-    name: b('Chess Club', '西洋棋社'),
-    description: b('Puzzles, practice games and tournaments.', '謎題、練習對局和比賽。') },
-  { id: 'coding', groupId: 'tech', emoji: '💻', hobbyId: 'coding',
-    name: b('Coding Club', '程式社'),
-    description: b('Build games and websites together.', '一起做遊戲和網頁。') },
+  // --- Sports & Fitness ---
+  {
+    id: 'basketball', groupId: 'sports', emoji: '🏀',
+    name: b('Basketball Club', '籃球社'),
+    description: b('Team training, 3-on-3 drills, and friendly matches.', '球隊訓練、三對三練習與友誼賽。'),
+    schoolIds: [
+      'kaohsiung-girls', 'taren', 'everest', 'hoang-mai-star', 'hanoi-star',
+      'lawrence-ting', 'doan-thi-diem', 'labschool-cibubur', 'labschool-jakarta',
+      'alazhar-41', 'alazhar-28', 'dongducheon',
+    ],
+  },
+  {
+    id: 'badminton', groupId: 'sports', emoji: '🏸',
+    name: b('Badminton Club', '羽球社'),
+    description: b('Singles, doubles, footwork drills, and rallies.', '單打、雙打、步伐練習與對打交流。'),
+    schoolIds: [
+      'kaohsiung-girls', 'thanglong-xala', 'thanglong', 'hoang-mai-star',
+      'hanoi-star', 'labschool-cibubur', 'labschool-jakarta', 'alazhar-28', 'dongducheon',
+    ],
+  },
+  {
+    id: 'football', groupId: 'sports', emoji: '⚽',
+    name: b('Football & Futsal Club', '足球與五人制足球社'),
+    description: b('Passing, tactical drills, and inter-school friendly matches.', '傳球、戰術演練與友誼賽。'),
+    schoolIds: [
+      'everest', 'thanglong-xala', 'thanglong', 'hoang-mai-star', 'hanoi-star',
+      'doan-thi-diem', 'labschool-cibubur', 'labschool-jakarta', 'alazhar-41',
+      'alazhar-1', 'alazhar-28', 'dongducheon',
+    ],
+  },
+  {
+    id: 'volleyball', groupId: 'sports', emoji: '🏐',
+    name: b('Volleyball Club', '排球社'),
+    description: b('Bump, set, spike! Teamwork and rotation training.', '發球、接球、扣殺與團隊輪轉配合。'),
+    schoolIds: ['kaohsiung-girls', 'lawrence-ting'],
+  },
+  {
+    id: 'baseball', groupId: 'sports', emoji: '⚾',
+    name: b('Baseball Team', '棒球隊'),
+    description: b('Batting, pitching, fielding, and tournament games.', '打擊、投球、守備訓練與校際比賽。'),
+    schoolIds: ['taren', 'lawrence-ting', 'labschool-cibubur', 'labschool-jakarta'],
+  },
+  {
+    id: 'swimming', groupId: 'sports', emoji: '🏊',
+    name: b('Swimming Team', '游泳隊'),
+    description: b('Lap training, stroke perfection, and endurance workouts.', '泳姿雕琢、分段衝刺與耐力體能訓練。'),
+    schoolIds: ['taren', 'everest', 'lawrence-ting'],
+  },
+  {
+    id: 'athletics', groupId: 'sports', emoji: '🏃',
+    name: b('Track & Field (Athletics)', '田徑隊'),
+    description: b('Sprints, distance running, jumps, and athletic training.', '短跑衝刺、長跑耐力、跳遠與體能訓練。'),
+    schoolIds: ['kaohsiung-girls', 'taren'],
+  },
+  {
+    id: 'archery', groupId: 'sports', emoji: '🏹',
+    name: b('Archery Club', '射箭社'),
+    description: b('Focus, posture, technique, and target practice.', '專注力訓練、姿勢校正與精準靶位練習。'),
+    schoolIds: ['labschool-cibubur', 'labschool-jakarta', 'alazhar-41'],
+  },
+  {
+    id: 'martial-arts', groupId: 'sports', emoji: '🥋',
+    name: b('Martial Arts (Taekwondo / Silat / Vovinam)', '武術社（跆拳道 / 班卡西拉 / 越武道）'),
+    description: b('Self-defense, forms, sparring, and discipline.', '防身自衛、品勢套路與武德修養。'),
+    schoolIds: ['hoang-mai-star', 'hanoi-star', 'labschool-cibubur', 'labschool-jakarta', 'alazhar-41'],
+  },
+  {
+    id: 'tennis', groupId: 'sports', emoji: '🎾',
+    name: b('Tennis Club', '網球社'),
+    description: b('Serves, backhands, volleys, and court matches.', '發球、反手抽球與單雙打對局。'),
+    schoolIds: ['everest'],
+  },
+  {
+    id: 'golf', groupId: 'sports', emoji: '⛳',
+    name: b('Golf Club', '高爾夫球社'),
+    description: b('Swing mechanics, putting, and driving range practice.', '揮桿機制、推桿練習與球感培養。'),
+    schoolIds: ['lawrence-ting'],
+  },
+  {
+    id: 'dodgeball', groupId: 'sports', emoji: '🤾',
+    name: b('Dodgeball Club', '躲避球社'),
+    description: b('Agility, throwing accuracy, team tactics, and fast reflexes.', '敏捷躲避、精準擲球與團隊合作。'),
+    schoolIds: ['dongducheon'],
+  },
+  {
+    id: 'fitness', groupId: 'sports', emoji: '💪',
+    name: b('Fitness & Conditioning', '體適能與重訓社'),
+    description: b('Strength training, mobility, and healthy lifestyle habits.', '核心肌力、體能雕塑與健康生活習慣。'),
+    schoolIds: ['everest'],
+  },
+
+  // --- Dance & Performing Arts ---
+  {
+    id: 'dance', groupId: 'performing', emoji: '💃',
+    name: b('Modern Dance & K-Pop Club', '熱舞與流行舞社'),
+    description: b('Hip-hop, choreography routines, K-Pop covers, and showcases.', '街舞、流行舞蹈編排與舞台成果展演。'),
+    schoolIds: [
+      'kaohsiung-girls', 'everest', 'hoang-mai-star', 'hanoi-star', 'doan-thi-diem',
+      'labschool-cibubur', 'labschool-jakarta', 'pup-lab', 'dongducheon',
+    ],
+  },
+  {
+    id: 'trad-dance', groupId: 'performing', emoji: '🪭',
+    name: b('Traditional Dance (Saman & Folk)', '傳統舞蹈社（薩滿舞與民俗舞）'),
+    description: b('Cultural rhythm, traditional costumes, and synchronization.', '傳統文化律動、民俗服飾與精準節奏配合。'),
+    schoolIds: ['labschool-cibubur', 'labschool-jakarta', 'alazhar-28'],
+  },
+  {
+    id: 'cheerleading', groupId: 'performing', emoji: '📣',
+    name: b('Cheerleading Squad', '競技啦啦隊'),
+    description: b('Stunts, pyramids, gymnastics, and energetic routines.', '技巧翻騰、金字塔搭疊與充滿活力的口號編排。'),
+    schoolIds: ['lawrence-ting', 'dongducheon'],
+  },
+  {
+    id: 'drama', groupId: 'performing', emoji: '🎭',
+    name: b('Theater & Drama Club (Entablado)', '戲劇與舞台劇社'),
+    description: b('Acting, stage production, voice projection, and scriptwriting.', '角色詮釋、劇本創作、台詞訓練與舞台製作。'),
+    schoolIds: ['pup-lab'],
+  },
+
+  // --- Music & Orchestra ---
+  {
+    id: 'band', groupId: 'music', emoji: '🎸',
+    name: b('Band & Guitar Ensemble', '熱音、吉他與管樂社'),
+    description: b('Rock band jams, acoustic guitar, and live stage performances.', '樂團合奏、吉他指彈與校園現場演出。'),
+    schoolIds: [
+      'kaohsiung-girls', 'hoang-mai-star', 'hanoi-star', 'doan-thi-diem',
+      'labschool-cibubur', 'labschool-jakarta', 'alazhar-1', 'alazhar-28',
+      'pup-lab', 'dongducheon',
+    ],
+  },
+  {
+    id: 'orchestra', groupId: 'music', emoji: '🎻',
+    name: b('String & Symphony Orchestra', '弦樂與管弦樂團'),
+    description: b('Violin, cello, woodwinds, and classical orchestral pieces.', '小提琴、大提琴與古典名曲分部合奏。'),
+    schoolIds: ['kaohsiung-girls', 'lawrence-ting', 'labschool-cibubur', 'labschool-jakarta'],
+  },
+  {
+    id: 'chinese-orchestra', groupId: 'music', emoji: '🪕',
+    name: b('Traditional Chinese Orchestra (國樂團)', '國樂團'),
+    description: b('Erhu, guzheng, pipa, flute, and traditional ensembles.', '二胡、古箏、琵琶、笛簫與大型民族管弦合奏。'),
+    schoolIds: ['taren'],
+  },
+  {
+    id: 'choir', groupId: 'music', emoji: '🎶',
+    name: b('School Choir (Pangkat Tinig / Paduan Suara)', '合唱團'),
+    description: b('Vocal harmony, acapella singing, and choral festivals.', '多部合聲、無伴奏合唱與音樂節展演。'),
+    schoolIds: [
+      'kaohsiung-girls', 'hoang-mai-star', 'hanoi-star', 'lawrence-ting',
+      'alazhar-28', 'pup-lab',
+    ],
+  },
+  {
+    id: 'piano', groupId: 'music', emoji: '🎹',
+    name: b('Piano & Keyboard Ensemble', '鋼琴與鍵盤合奏社'),
+    description: b('Music theory, keyboard duets, and classical/pop covers.', '樂理視奏、雙鋼琴合奏與流行古典改編。'),
+    schoolIds: ['hoang-mai-star', 'hanoi-star'],
+  },
+
+  // --- STEM, Tech & Academic ---
+  {
+    id: 'robotics', groupId: 'academic', emoji: '🤖',
+    name: b('STEM & Robotics Club', 'STEM 與機器人研究社'),
+    description: b('Circuit building, sensor coding, and competition robotics.', '電路組裝、感測器程式控制與競賽機器人實作。'),
+    schoolIds: [
+      'everest', 'thanglong-xala', 'thanglong', 'hoang-mai-star', 'hanoi-star',
+      'doan-thi-diem', 'labschool-cibubur', 'labschool-jakarta',
+    ],
+  },
+  {
+    id: 'coding', groupId: 'academic', emoji: '💻', hobbyId: 'coding',
+    name: b('Coding, AI & IT Club', '程式設計、AI 與資訊科技社'),
+    description: b('Web development, Python, AI models, and game dev.', '網頁開發、Python、人工智慧與遊戲製作。'),
+    schoolIds: ['kaohsiung-girls', 'everest', 'labschool-cibubur', 'labschool-jakarta', 'alazhar-41'],
+  },
+  {
+    id: 'science-math', groupId: 'academic', emoji: '🔬',
+    name: b('Science Research & Eureka Math', '自然科學研究與奧林匹亞數學社'),
+    description: b('Lab experiments, math puzzles, and science fair projects.', '實驗室探索、專題研究與科展競賽。'),
+    schoolIds: ['kaohsiung-girls', 'doan-thi-diem', 'pup-lab'],
+  },
+  {
+    id: 'astronomy', groupId: 'academic', emoji: '🔭',
+    name: b('Astronomy Club', '天文社'),
+    description: b('Telescope observation, stargazing nights, and space science.', '望遠鏡操作、星空夜間觀測與天文科學。'),
+    schoolIds: ['kaohsiung-girls'],
+  },
+  {
+    id: 'debate', groupId: 'academic', emoji: '🎙️',
+    name: b('Debate & World Scholar’s Cup', '辯論與世界學者之杯社'),
+    description: b('Public speaking, policy debate, argumentation, and research.', '公開演講、政策辯論、批判性思維與專題論證。'),
+    schoolIds: ['kaohsiung-girls', 'lawrence-ting', 'doan-thi-diem'],
+  },
+  {
+    id: 'language-club', groupId: 'academic', emoji: '🌐',
+    name: b('English & World Culture Club (IELTS / Culture)', '英語與世界文化社'),
+    description: b('Global cultures, IELTS prep, conversation, and exchange.', '各國文化探索、口說對話與國際交流。'),
+    schoolIds: [
+      'kaohsiung-girls', 'thanglong-xala', 'thanglong', 'labschool-cibubur',
+      'labschool-jakarta', 'alazhar-1', 'dongducheon',
+    ],
+  },
+  {
+    id: 'translation', groupId: 'academic', emoji: '📝',
+    name: b('Translation & Linguistics Club', '翻譯與語言學研究社'),
+    description: b('Bilingual text translation, subtitle creation, and linguistics.', '雙語文本翻譯、影視字幕製作與語言結構探討。'),
+    schoolIds: ['dongducheon'],
+  },
+  {
+    id: 'book-society', groupId: 'academic', emoji: '📚',
+    name: b('Book Society & Quizzards (Trivia)', '讀書會與知識競賽社'),
+    description: b('Literature discussions, trivia challenges, and book reviews.', '文學閱讀討論、跨領域知識搶答與書評分享。'),
+    schoolIds: ['pup-lab'],
+  },
+  {
+    id: 'chess', groupId: 'academic', emoji: '♟️',
+    name: b('Chess Club', '西洋棋與益智棋藝社'),
+    description: b('Tactical puzzles, opening strategies, and friendly tournaments.', '戰術殘局破解、開局戰略與校內友誼錦標賽。'),
+    schoolIds: ['hoang-mai-star', 'hanoi-star', 'doan-thi-diem'],
+  },
+
+  // --- Arts, Media & Life Skills ---
+  {
+    id: 'fine-arts', groupId: 'arts', emoji: '🖌️',
+    name: b('Fine Arts, Painting & 2D/3D Art Space', '美術、繪畫與立體藝術創作社'),
+    description: b('Sketching, watercolor, acrylics, sculpture, and exhibitions.', '素描水彩、壓克力畫、雕塑與校園美展創作。'),
+    schoolIds: [
+      'taren', 'everest', 'hoang-mai-star', 'hanoi-star',
+      'lawrence-ting', 'doan-thi-diem', 'labschool-cibubur', 'labschool-jakarta',
+    ],
+  },
+  {
+    id: 'photography-media', groupId: 'arts', emoji: '📷',
+    name: b('Photography & Cinematography Club', '攝影與影像創作社'),
+    description: b('Camera framing, video editing, lighting, and short films.', '攝影構圖、短片剪輯、燈光調色與微電影製作。'),
+    schoolIds: ['lawrence-ting', 'labschool-cibubur', 'labschool-jakarta', 'alazhar-41'],
+  },
+  {
+    id: 'broadcasting', groupId: 'arts', emoji: '📻',
+    name: b('School Radio & Broadcasting Club', '廣播電台與校園播音社'),
+    description: b('Podcasts, school announcements, audio editing, and DJing.', '校園廣播節目、Podcast 錄製與音效剪輯。'),
+    schoolIds: ['everest', 'thanglong-xala', 'thanglong', 'alazhar-41'],
+  },
+  {
+    id: 'journalism', groupId: 'arts', emoji: '📰',
+    name: b('Journalism & Publication (Pen and Podium)', '校園新聞與校刊編輯社'),
+    description: b('Interviewing, article writing, layout design, and reporting.', '人物採訪、專題報導撰寫與刊物排版設計。'),
+    schoolIds: ['pup-lab'],
+  },
+  {
+    id: 'carpentry', groupId: 'arts', emoji: '🪵',
+    name: b('Carpentry & Woodwork Workshop', '木工與手作工藝社'),
+    description: b('Wood carving, joinery, furniture crafting, and tool safety.', '木雕實作、榫卯結構、生活家具打造與工具安全。'),
+    schoolIds: ['hoang-mai-star', 'hanoi-star'],
+  },
+  {
+    id: 'cooking', groupId: 'arts', emoji: '🍳',
+    name: b('Junior Chef & Culinary Arts', '料理烘焙與小主廚社'),
+    description: b('Baking, international recipes, plating, and culinary basics.', '甜點烘焙、各國料理烹飪與餐點擺盤美學。'),
+    schoolIds: ['hoang-mai-star', 'hanoi-star'],
+  },
+  {
+    id: 'gardening', groupId: 'arts', emoji: '🌱',
+    name: b('Gardening & Urban Farming Club', '園藝與綠色農藝社'),
+    description: b('Plant propagation, soil care, hydroponics, and campus greenery.', '植物培育、盆栽栽培、水耕技術與校園綠化。'),
+    schoolIds: ['taren'],
+  },
+
+  // --- Leadership & Service ---
+  {
+    id: 'student-council', groupId: 'service', emoji: '🏛️',
+    name: b('Student Union & Leadership Council (OSIS / Banlian)', '學生自治會與領導力培訓社'),
+    description: b('Student advocacy, campus initiative organizing, and governance.', '學生權益倡議、校園活動籌劃與學生自治事務。'),
+    schoolIds: [
+      'kaohsiung-girls', 'taren', 'labschool-cibubur', 'labschool-jakarta',
+      'alazhar-1', 'pup-lab',
+    ],
+  },
+  {
+    id: 'red-cross-service', groupId: 'service', emoji: '🏥',
+    name: b('Red Cross & Youth Volunteer Service (PMR / ACES)', '紅十字青年隊與志工服務社'),
+    description: b('First aid certification, disaster prep, and community outreach.', '急救訓練、災害應變演練與社區公益關懷行動。'),
+    schoolIds: [
+      'kaohsiung-girls', 'thanglong-xala', 'thanglong', 'lawrence-ting',
+      'alazhar-41', 'alazhar-28', 'pup-lab',
+    ],
+  },
+  {
+    id: 'scouts', groupId: 'service', emoji: '⚜️',
+    name: b('Scouts (Pramuka)', '童軍社'),
+    description: b('Outdoor survival, pioneering knots, hiking, and camp craft.', '野外求生、繩結先鋒工程、露營技能與團隊協作。'),
+    schoolIds: ['labschool-cibubur', 'labschool-jakarta', 'alazhar-1', 'alazhar-28'],
+  },
+  {
+    id: 'paskibra', groupId: 'service', emoji: '🇮🇩',
+    name: b('Paskibra (Flag Hoisting & Ceremonial Drill)', '儀隊與升旗護旗隊'),
+    description: b('Precision marching, ceremonial flag drills, and discipline.', '精準隊形變換、儀態訓練與升旗典禮勤務。'),
+    schoolIds: ['labschool-cibubur', 'labschool-jakarta', 'alazhar-41', 'alazhar-28'],
+  },
+  {
+    id: 'event-planning', groupId: 'service', emoji: '🎪',
+    name: b('Event Planning & Art Gala Committee', '活動策劃與藝術節慶籌備委員會'),
+    description: b('Stage management, logistics, marketing, and festival coordination.', '舞台行政、流程企劃、場地佈置與校園慶典統籌。'),
+    schoolIds: ['everest', 'thanglong-xala', 'thanglong', 'lawrence-ting'],
+  },
+  {
+    id: 'islamic-spirituality', groupId: 'service', emoji: '🌙',
+    name: b('Islamic Studies & Spirituality (Rohis / BTQ / TarumaNgaji)', '伊斯蘭文化與心靈研習社'),
+    description: b('Qur’an recitation, spiritual growth, ethics, and brotherhood.', '古蘭經誦讀、心靈修養與道德實踐。'),
+    schoolIds: ['labschool-cibubur', 'labschool-jakarta', 'alazhar-1'],
+  },
 ];
 
-// Events are still fictional demo content (not in the database).
-// More than one school in schoolIds = inter-school event.
-export const SEED_EVENTS = [
-  { id: 'e1', clubId: 'tabletennis', schoolIds: ['riverside', 'maple'], inDays: 6,
-    title: b('Friendly match: Riverside vs Maple Grove', '友誼賽：河畔 vs 楓林'),
-    place: b('Riverside gym', '河畔國中體育館') },
-  { id: 'e2', clubId: 'tabletennis', schoolIds: ['riverside'], inDays: 2,
-    title: b('Beginner practice', '新手練習'),
-    place: b('Riverside gym', '河畔國中體育館') },
-  { id: 'e3', clubId: 'origami', schoolIds: ['maple'], inDays: 3,
-    title: b('Paper crane workshop', '紙鶴工作坊'),
-    place: b('Maple Grove art room', '楓林國中美術教室') },
-  { id: 'e4', clubId: 'origami', schoolIds: ['riverside', 'maple', 'lakeview'], inDays: 12,
-    title: b('Inter-school crane challenge', '跨校紙鶴挑戰'),
-    place: b('Online photo challenge', '線上照片挑戰') },
-  { id: 'e5', clubId: 'hiphop', schoolIds: ['lakeview'], inDays: 4,
-    title: b('Open rehearsal', '公開排練'),
-    place: b('Lakeview hall', '湖景國中禮堂') },
-  { id: 'e6', clubId: 'chess', schoolIds: ['riverside', 'lakeview'], inDays: 8,
-    title: b('Chess: Riverside vs Lakeview', '西洋棋：河畔 vs 湖景'),
-    place: b('Lakeview library', '湖景國中圖書館') },
-  { id: 'e7', clubId: 'coding', schoolIds: ['riverside'], inDays: 5,
-    title: b('Intro to Scratch afternoon', 'Scratch 入門下午場'),
-    place: b('Riverside computer room', '河畔國中電腦教室') },
-  { id: 'e8', clubId: 'drama', schoolIds: ['maple'], inDays: 7,
-    title: b('Script reading', '劇本朗讀'),
-    place: b('Maple Grove hall', '楓林國中禮堂') },
-  { id: 'e9', clubId: 'football', schoolIds: ['maple', 'lakeview'], inDays: 9,
-    title: b('Friendly match: Maple Grove vs Lakeview', '友誼賽：楓林 vs 湖景'),
-    place: b('Maple Grove field', '楓林國中操場') },
-  { id: 'e10', clubId: 'drawing', schoolIds: ['lakeview'], inDays: 3,
-    title: b('Outdoor sketching walk', '戶外寫生'),
-    place: b('Lakeview park', '湖景公園') },
-  { id: 'e11', clubId: 'band', schoolIds: ['riverside'], inDays: 10,
-    title: b('Jam session', '即興合奏'),
-    place: b('Riverside music room', '河畔國中音樂教室') },
-];
+// Cleaned demo events (no fake clubs)
+export const SEED_EVENTS = [];
 
 export const getClub = (id) => CLUBS.find((c) => c.id === id);
 export const getGroup = (id) => GROUPS.find((g) => g.id === id);
 export const getSchool = (id) => SCHOOLS.find((s) => s.id === id);
 export const getClubByHobby = (hobbyId) => CLUBS.find((c) => c.hobbyId === hobbyId);
 
-// Finder categories -> community groups. null = no matching group yet,
-// so the finder links to the general Community page instead.
+// Filter clubs by school id:
+export const getClubsForSchool = (schoolId) =>
+  CLUBS.filter((c) => !schoolId || c.schoolIds.includes(schoolId));
+
 const CATEGORY_TO_GROUP = {
-  crafts: 'crafts',
-  media: 'tech',
+  crafts: 'arts',
+  media: 'arts',
   music: 'music',
-  language: null,
-  nature: null,
-  tech: 'tech',
-  games: 'games',
+  language: 'academic',
+  nature: 'arts',
+  tech: 'academic',
+  games: 'academic',
   sports: 'sports',
-  food: null,
-  culture: null,
+  food: 'arts',
+  culture: 'service',
 };
 
 export function communityUrlForCategory(category) {

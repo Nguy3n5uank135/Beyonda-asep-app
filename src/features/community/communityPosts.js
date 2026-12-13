@@ -10,9 +10,13 @@ export function getPosts(community, { clubId = null, groupId = null, scope }) {
       days: Math.max(0, Math.floor((Date.now() - new Date(p.createdAt).getTime()) / DAY_MS)),
     }))
     .filter((p) => !clubId || p.clubId === clubId)
-    .filter((p) => !groupId || getClub(p.clubId)?.groupId === groupId)
+    .filter((p) => !groupId || !p.clubId || getClub(p.clubId)?.groupId === groupId)
     .filter((p) => scope === 'all' || p.schoolId === community.schoolId)
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    .sort(
+      (a, b) =>
+        Number(b.pinned) - Number(a.pinned) ||
+        new Date(b.createdAt) - new Date(a.createdAt)
+    );
 }
 
 export const getMembers = (community, clubId) =>

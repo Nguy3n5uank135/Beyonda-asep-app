@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLanguage } from '../../i18n/useLanguage';
-import { getClub, getGroup } from './communityData';
+import { getClub, getGroup, getSchool } from './communityData';
 import { useCommunityData } from './useCommunityData';
 import { getMembers } from './communityPosts';
 import PostsTab from './PostsTab';
@@ -19,7 +19,6 @@ export default function ClubPage() {
   const [tab, setTab] = useState('posts');
   const [scope, setScope] = useState('mine');
 
-  // All hooks are above this line, so returning early is safe.
   const club = getClub(clubId);
   if (!club) {
     return (
@@ -42,6 +41,7 @@ export default function ClubPage() {
   const group = getGroup(club.groupId);
   const isJoined = community.joined.includes(club.id);
   const memberCount = getMembers(community, club.id).length;
+  const isOfferedAtMySchool = !community.schoolId || club.schoolIds.includes(community.schoolId);
 
   const tabContent = {
     posts: <PostsTab club={club} scope={scope} community={community} />,
@@ -64,6 +64,12 @@ export default function ClubPage() {
           {isJoined ? t('community.leave') : t('community.join')}
         </button>
       </div>
+
+      {!isOfferedAtMySchool && (
+        <p className="notice">
+          ℹ️ {t('community.otherSchoolClubNote')}
+        </p>
+      )}
 
       {community.actionError && <p className="notice">{t('community.actionError')}</p>}
 
@@ -91,6 +97,21 @@ export default function ClubPage() {
             <p>{localize(club.description)}</p>
             <p className="cm-muted">👥 {t('community.members', { n: memberCount })}</p>
           </section>
+
+          <section className="cm-card">
+            <h2 className="cm-section-title">{t('community.schoolsOffering')}</h2>
+            <div className="cm-pills" style={{ margin: 0 }}>
+              {club.schoolIds.map((sid) => {
+                const s = getSchool(sid);
+                return s ? (
+                  <span key={sid} className={sid === community.schoolId ? 'cm-tag cm-tag-accent' : 'cm-tag'}>
+                    {localize(s.name)}
+                  </span>
+                ) : null;
+              })}
+            </div>
+          </section>
+
           <section className="cm-card">
             <h2 className="cm-section-title">{t('community.rulesTitle')}</h2>
             <ol className="cm-rules">

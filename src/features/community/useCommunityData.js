@@ -7,22 +7,23 @@ export const MAX_POST_LENGTH = 280;
 // `profiles!posts_author_id_fkey` names the exact link to follow (the post's author).
 // Without it, Supabase sees several routes to profiles (author, likers, reporters) and refuses.
 const POSTS_SELECT =
-  'id, club_id, school_id, author_id, text, created_at, profiles!posts_author_id_fkey(nickname), likes(user_id)';
+  'id, club_id, school_id, author_id, text, created_at, pinned, profiles!posts_author_id_fkey(nickname), likes(user_id)';
 
 const MEMBERSHIPS_SELECT =
   'club_id, user_id, profiles!memberships_user_id_fkey(nickname, school_id)';
 
 export function useCommunityData() {
   const { userId, profile } = useAuth();
-  const [raw, setRaw] = useState({ posts: [], memberships: [], reportedIds: [] });
+  const [raw, setRaw] = useState({ posts: [], memberships: [], reportedIds: [], staffIds: [] });
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [actionError, setActionError] = useState(false);
 
   const reload = useCallback(async () => {
-    const [postsRes, memRes, repRes] = await Promise.all([
+    const [postsRes, memRes, repRes, staffRes] = await Promise.all([
       supabase.from('posts').select(POSTS_SELECT).order('created_at', { ascending: false }).limit(200),
       supabase.from('memberships').select(MEMBERSHIPS_SELECT),
       supabase.from('reports').select('post_id'), // the rules only return YOUR reports
+      supabase.rpc('staff_ids'),
     ]);
     const failed = postsRes.error || memRes.error || repRes.error;
     if (failed) {
@@ -30,10 +31,15 @@ export function useCommunityData() {
       setStatus('error');
       return;
     }
+    // staff list is optional: if it fails, just show no "Official" badges
+    const staffIds = staffRes.error
+      ? []
+      : (staffRes.data ?? []).map((x) => (typeof x === 'string' ? x : Object.values(x)[0]));
     setRaw({
       posts: postsRes.data,
       memberships: memRes.data,
       reportedIds: repRes.data.map((r) => r.post_id),
+      staffIds,
     });
     setStatus('ready');
   }, []);
@@ -55,6 +61,9 @@ export function useCommunityData() {
     await reload();
   };
 
+  // The server decides what staff can really do. This only controls what buttons we show.
+  const isStaff = raw.staffIds.includes(userId);
+
   // Convert database rows (snake_case) into the shapes the components use.
   const posts = raw.posts.map((row) => {
     const likers = row.likes.map((l) => l.user_id);
@@ -66,6 +75,8 @@ export function useCommunityData() {
       author: row.profiles?.nickname ?? '?',
       text: row.text,
       createdAt: row.created_at,
+      pinned: Boolean(row.pinned),
+      isOfficial: raw.staffIds.includes(row.author_id),
       likeCount: likers.length,
       likedByMe: likers.includes(userId),
       isMine: row.author_id === userId,
@@ -88,7 +99,7 @@ export function useCommunityData() {
         : supabase.from('memberships').insert({ user_id: userId, club_id: clubId })
     );
 
-  const addPost = async (clubId, text) => {
+  const addPost = async (clubId, text, pinned = false) => {
     const clean = text.trim().slice(0, MAX_POST_LENGTH);
     if (!clean || !profile) return;
     await run(
@@ -97,9 +108,13 @@ export function useCommunityData() {
         school_id: profile.school_id,
         author_id: userId,
         text: clean,
+        pinned: Boolean(pinned) && isStaff, // the database also enforces this
       })
     );
   };
+
+  const setPinned = (postId, pinned) =>
+    run(supabase.rpc('set_post_pinned', { p_post: postId, p_pinned: pinned }));
 
   const deletePost = (postId) => run(supabase.from('posts').delete().eq('id', postId));
 
@@ -118,10 +133,11 @@ export function useCommunityData() {
   return {
     status, actionError, retry,
     userId,
+    isStaff,
     schoolId: profile?.school_id ?? '',
     nickname: profile?.nickname ?? '',
     posts, memberships, joined,
     reported: raw.reportedIds,
-    toggleJoin, addPost, deletePost, reportPost, toggleLike,
+    toggleJoin, addPost, setPinned, deletePost, reportPost, toggleLike,
   };
 }
