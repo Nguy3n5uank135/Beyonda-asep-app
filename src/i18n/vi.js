@@ -25,10 +25,10 @@ const vi = {
     },
     buddy: {
       title: 'Bạn đồng hành',
-      description: 'Người bạn AI thân thiện của bạn.',
+      description: 'Tìm các bạn cùng trường có chung sở thích.',
     },
     checkin: {
-      title: 'Điểm danh',
+      title: 'Điểm danh 8-9-10 hằng ngày',
       description: 'Kiểm tra nhanh mỗi ngày về giấc ngủ, trò chuyện và đọc sách. Chỉ dành cho bạn.',
     },
     settings: {
@@ -43,7 +43,7 @@ const vi = {
     language: 'Ngôn ngữ',
   },
   buddy: {
-    widgetLabel: 'Mở Buddy',
+    widgetLabel: 'Mở Bạn đồng hành',
   },
   topics: {
     science: 'Khoa học',
@@ -111,6 +111,9 @@ const vi = {
     openClub: 'Đến {club}',
   },
   finder: {
+    free: 'Bắt đầu miễn phí',
+    paid: 'Cần tốn tiền',
+    costLabel: 'Chi phí',
     title: 'Tìm sở thích',
     description: 'Tìm điều mới để thử, rồi tìm hiểu về nó và gặp những người cùng sở thích.',
     cardTitle: 'Muốn thử điều gì đó mới?',

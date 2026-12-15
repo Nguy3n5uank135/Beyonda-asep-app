@@ -25,10 +25,10 @@ const ko = {
     },
     buddy: {
       title: '버디',
-      description: '친절한 AI 친구예요.',
+      description: '같은 것을 좋아하는 우리 학교 친구를 찾아보세요.',
     },
     checkin: {
-      title: '체크인',
+      title: '8-9-10 매일 체크인',
       description: '수면, 대화, 독서에 대한 매일의 간단한 체크. 나만 볼 수 있어요.',
     },
     settings: {
@@ -111,6 +111,9 @@ const ko = {
     openClub: '{club}(으)로 가기',
   },
   finder: {
+    free: '무료로 시작',
+    paid: '비용 필요',
+    costLabel: '비용',
     title: '취미 찾기',
     description: '새로운 것을 찾아보고, 더 알아보고, 같은 취미를 가진 사람들을 만나 보세요.',
     cardTitle: '모험해 볼까요?',

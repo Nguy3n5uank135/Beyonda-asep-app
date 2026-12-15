@@ -45,7 +45,8 @@ function QuestionCard({ question, value, onPick }) {
 }
 
 export default function CheckinPage() {
-  const { t, language, localize } = useLanguage();
+  const { t, lang, language, localize } = useLanguage();
+  const currentLang = language ?? lang;
   const { today, todayEntry, save, clear, history } = useCheckin();
 
   // Start from today's saved answers so a reload keeps the choices.
@@ -135,7 +136,7 @@ export default function CheckinPage() {
               <ul className="ci-history__list">
                 {recent.map((entry) => (
                   <li key={entry.day} className="ci-history__row">
-                    <span className="ci-history__date">{formatDate(entry.day, language)}</span>
+                    <span className="ci-history__date">{formatDate(entry.day, currentLang)}</span>
                     <span className="ci-history__marks">
                       <span className={entry.sleep === '8' || entry.sleep === '9' ? 'ci-mark is-met' : 'ci-mark'}>
                         8

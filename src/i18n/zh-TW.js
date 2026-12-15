@@ -6,7 +6,7 @@ const zhTW = {
   nav: {
     hobbies: '興趣',
     community: '社群',
-    buddy: 'Buddy',
+    buddy: '夥伴配對',
     checkin: '打卡',
     settings: '設定',
   },
@@ -24,8 +24,8 @@ const zhTW = {
       description: '與有相同興趣的同學交流。',
     },
     buddy: {
-      title: 'Buddy',
-      description: '你的友善 AI 夥伴。',
+      title: '夥伴配對',
+      description: '找到和你有相同興趣的同校同學。',
     },
     checkin: {
       title: '8-9-10 每日打卡',
@@ -43,7 +43,7 @@ const zhTW = {
     language: '語言',
   },
   buddy: {
-    widgetLabel: '開啟 Buddy',
+    widgetLabel: '開啟夥伴配對',
   },
   topics: {
     science: '科學',
@@ -111,6 +111,9 @@ const zhTW = {
     openClub: '前往{club}',
   },
   finder: {
+    free: '免費開始',
+    paid: '需要花錢',
+    costLabel: '費用',
     title: '興趣探索器',
     description: '找一個新的嘗試,了解它,再找到有相同興趣的人。',
     cardTitle: '想冒險一下嗎?',

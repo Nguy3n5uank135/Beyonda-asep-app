@@ -88,7 +88,7 @@ export const UI = {
   bothLike: b('You both like', '你們都喜歡', 'Cả hai cùng thích', '둘 다 좋아하는 것', 'Kalian sama-sama suka', 'คุณทั้งคู่ชอบ'),
   bothWant: b('You both want to', '你們都想', 'Cả hai cùng muốn', '둘 다 원하는 것', 'Kalian sama-sama ingin', 'คุณทั้งคู่อยาก'),
   bothFree: b("You're both free", '你們都有空', 'Cả hai đều rảnh', '둘 다 가능한 시간', 'Kalian sama-sama senggang', 'คุณทั้งคู่ว่าง'),
-  bothLevel: b("You're both", '你們都是', 'Cả hai đều ở mức', '둘 다 수준', 'Kalian sama-sama', 'คุณทั้งคู่เป็น'),
+  bothLevel: b("You're both", '你們都是', 'Cả hai đều ở mức', '둘 다 같은 수준', 'Kalian sama-sama', 'คุณทั้งคู่เป็น'),
   bothStyle: b('You both prefer', '你們都偏好', 'Cả hai đều thích', '둘 다 선호하는 방식', 'Kalian sama-sama lebih suka', 'คุณทั้งคู่ชอบ'),
   privacy: b(
     'Only students from your school can see you. They see your nickname and only the topics you have in common, never your full list. You can leave any time.',

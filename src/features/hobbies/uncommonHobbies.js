@@ -63,25 +63,166 @@ const NEEDS_SUPERVISION = new Set([
   'Pole fitness',
 ]);
 
+// Hobbies you can start at no cost, using things most people already have
+// (a phone, paper and pen, the internet, a library, your body, the outdoors).
+// Everything NOT in this list counts as "needs money".
+// First draft: the team should review it.
+// (A name that doesn't match a hobby exactly is ignored, but the dev console warns you.)
+const FREE_TO_START = new Set([
+  // crafts
+  'Kirigami (paper cutting)',
+  'Pressed flower art',
+  'Sand sculpting',
+  'Hand-lettering',
+  'Heraldry design',
+  'Rock balancing',
+  'Typeface design',
+  // media
+  'Light painting',
+  'Field recording',
+  'Soundscape design',
+  'Stop-motion animation',
+  'Rotoscope animation',
+  'Shadow puppetry',
+  'Sound effects (Foley) art',
+  // music & performance
+  'Throat singing',
+  'Yodeling',
+  'Sea shanty singing',
+  'Barbershop singing',
+  'A cappella arranging',
+  'Ventriloquism',
+  'Mime',
+  'Clowning',
+  'Pen spinning',
+  'Chiptune music',
+  'Lindy hop',
+  'Irish step dance',
+  'Flamenco',
+  'Bharatanatyam',
+  'Capoeira',
+  // language & words
+  'Constructed languages (inventing your own language)',
+  'Etymology (word origins)',
+  'Palindrome writing',
+  'Cryptic crosswords',
+  'Morse code',
+  'Semaphore flag signaling',
+  'Whistled languages',
+  'Codebreaking',
+  'Fantasy map making',
+  'Worldbuilding',
+  'Interactive fiction writing',
+  'Radio drama',
+  'Slam poetry',
+  'Oral history collecting',
+  'Sanskrit',
+  'Ancient Greek',
+  'Latin',
+  'Icelandic',
+  'Welsh',
+  'Maori',
+  'Esperanto',
+  'Scottish Gaelic',
+  'Basque',
+  'Navajo',
+  // nature & science
+  'Mycology (studying fungi)',
+  'Lichen spotting',
+  'Entomology (studying insects)',
+  'Fossil hunting',
+  'Cloud spotting',
+  'Citizen science',
+  'Satellite tracking',
+  'Variable star observing',
+  'Tide pooling',
+  'Seaweed pressing',
+  'Animal track reading',
+  'Seed saving',
+  'Bat watching',
+  'Bird banding assistance',
+  'Dendrology (studying trees)',
+  'Bioluminescence spotting',
+  // tech & making
+  'Demoscene art',
+  'Game jams',
+  'Esoteric programming languages',
+  'Generative art',
+  'Creative coding',
+  'Procedural world generation',
+  'Mapping with OpenStreetMap',
+  'Wikipedia editing',
+  'Digitizing old photos and records',
+  // games & puzzles
+  'Shogi',
+  'Xiangqi',
+  'Mancala',
+  'Tangram puzzles',
+  'Nonogram puzzles',
+  'Tabletop RPG design',
+  'Board game design',
+  'Alternate reality games',
+  'Pentomino puzzles',
+  // sports & movement
+  'Fell running',
+  'Freerunning',
+  // history & culture
+  'Vexillology (the study of flags)',
+  'Cartography (map making)',
+  'Genealogy research',
+  'Museum volunteering',
+  'Epigraphy (reading old inscriptions)',
+  'Heraldry research',
+  'Transit map design',
+  'Street photography',
+  'Urban sketching',
+  'Sundial building',
+  'Astrolabe building',
+  'Origami tessellations',
+]);
+
 export const HOBBY_CATEGORIES = Object.keys(CATEGORY_DATA);
 
 // Built once when the file loads: [{ name, category, needsSupervision }, ...]
+// The Map removes duplicate names; then we sort alphabetically.
+// Built once when the file loads: [{ name, category, needsSupervision, isFree }, ...]
 // The Map removes duplicate names; then we sort alphabetically.
 export const ALL_HOBBIES = Array.from(
   new Map(
     HOBBY_CATEGORIES.flatMap((category) =>
       split(CATEGORY_DATA[category]).map((name) => [
         name,
-        { name, category, needsSupervision: NEEDS_SUPERVISION.has(name) },
+        {
+          name,
+          category,
+          needsSupervision: NEEDS_SUPERVISION.has(name),
+          isFree: FREE_TO_START.has(name),
+        },
       ])
     )
   ).values()
 ).sort((a, b) => a.name.localeCompare(b.name));
 
+// cost is 'all' | 'free' | 'paid'
+export const matchesCost = (hobby, cost) =>
+  cost === 'all' || (cost === 'free') === hobby.isFree;
+
 // Pick a random hobby, optionally avoiding the one just shown.
-export function getRandomHobby(excludeName) {
-  const pool = excludeName
-    ? ALL_HOBBIES.filter((hobby) => hobby.name !== excludeName)
-    : ALL_HOBBIES;
+// Pick a random hobby, optionally avoiding the one just shown and
+// optionally limited to 'free' or 'paid' hobbies.
+export function getRandomHobby(excludeName, cost = 'all') {
+  const pool = ALL_HOBBIES.filter(
+    (hobby) => hobby.name !== excludeName && matchesCost(hobby, cost)
+  );
   return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// Dev-only: warns if a name in the lists above doesn't match any hobby (usually a typo).
+if (import.meta.env.DEV) {
+  const names = new Set(ALL_HOBBIES.map((hobby) => hobby.name));
+  const badFree = [...FREE_TO_START].filter((n) => !names.has(n));
+  const badSupervision = [...NEEDS_SUPERVISION].filter((n) => !names.has(n));
+  if (badFree.length) console.warn('[uncommonHobbies] FREE_TO_START names that match no hobby:', badFree);
+  if (badSupervision.length) console.warn('[uncommonHobbies] NEEDS_SUPERVISION names that match no hobby:', badSupervision);
+  console.info(`[uncommonHobbies] ${FREE_TO_START.size} free, ${ALL_HOBBIES.length - FREE_TO_START.size} need money`);
 }

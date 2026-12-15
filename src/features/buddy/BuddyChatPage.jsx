@@ -7,9 +7,19 @@ import AuthForm from '../community/AuthForm';
 import { MAX_MESSAGE_LENGTH, UI } from './buddyData';
 import { useBuddyChat } from './useBuddyChat';
 
-function formatTime(iso) {
+const LOCALES = {
+  en: 'en-GB',
+  'zh-TW': 'zh-TW',
+  vi: 'vi-VN',
+  ko: 'ko-KR',
+  id: 'id-ID',
+  th: 'th-TH',
+};
+
+
+function formatTime(iso, lang) {
   try {
-    return new Intl.DateTimeFormat(undefined, {
+    return new Intl.DateTimeFormat(LOCALES[lang] || 'en-GB', {
       hour: 'numeric',
       minute: '2-digit',
     }).format(new Date(iso));
@@ -19,7 +29,7 @@ function formatTime(iso) {
 }
 
 export default function BuddyChatPage() {
-  const { t, localize } = useLanguage();
+  const { t, localize, lang } = useLanguage();
   const { buddyId } = useParams();
   const location = useLocation();
   const initialName = location.state?.nickname || '';
@@ -171,7 +181,7 @@ export default function BuddyChatPage() {
               >
                 <p className="bd-msg-author">{m.isMine ? localize(UI.you) : name}</p>
                 <p className="bd-msg-body">{m.body}</p>
-                <p className="bd-msg-time">{formatTime(m.createdAt)}</p>
+                <p className="bd-msg-time">{formatTime(m.createdAt, lang)}</p>
               </div>
             ))
           )}

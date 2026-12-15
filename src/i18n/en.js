@@ -111,6 +111,9 @@ const en = {
     openClub: 'Go to {club}',
   },
   finder: {
+    free: 'Free to start',
+    paid: 'Needs money',
+    costLabel: 'Cost',
     title: 'Hobby finder',
     description: 'Find something new to try, then learn about it and find people who share it.',
     cardTitle: 'Feeling adventurous?',

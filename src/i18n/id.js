@@ -6,8 +6,8 @@ const id = {
   nav: {
     hobbies: 'Hobi',
     community: 'Komunitas',
-    buddy: 'Buddy',
-    checkin: 'Check in',
+    buddy: 'Teman',
+    checkin: 'Cek harian',
     settings: 'Pengaturan',
   },
   sections: {
@@ -24,11 +24,11 @@ const id = {
       description: 'Ngobrol dengan siswa yang punya minat yang sama.',
     },
     buddy: {
-      title: 'Buddy',
-      description: 'Teman AI kamu yang ramah.',
+      title: 'Teman',
+      description: 'Temukan teman sekolah dengan minat yang sama.',
     },
     checkin: {
-      title: 'Check in',
+      title: 'Cek harian 8-9-10',
       description: 'Cek cepat harian tentang tidur, ngobrol, dan membaca. Hanya untukmu.',
     },
     settings: {
@@ -43,7 +43,7 @@ const id = {
     language: 'Bahasa',
   },
   buddy: {
-    widgetLabel: 'Buka Buddy',
+    widgetLabel: 'Buka Teman',
   },
   topics: {
     science: 'Sains',
@@ -111,6 +111,9 @@ const id = {
     openClub: 'Buka {club}',
   },
   finder: {
+    free: 'Gratis untuk memulai',
+    paid: 'Perlu biaya',
+    costLabel: 'Biaya',
     title: 'Pencari hobi',
     description: 'Temukan sesuatu yang baru untuk dicoba, pelajari, lalu temukan orang yang juga menyukainya.',
     cardTitle: 'Siap berpetualang?',
